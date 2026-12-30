@@ -118,6 +118,29 @@ async def quiz(message: Message):
     await send_question(message.chat.id)
 
 
+FORMULAS = """📐 ТРИГОНОМЕТРИЯ: ЖАДЫНДА ҰСТАУ КЕСТЕСІ
+
+1) sin²x + cos²x = 1
+2) tg x = sin x / cos x
+
+Синус: 0° 30° 45° 60° 90°
+→ √0/2, √1/2, √2/2, √3/2, √4/2
+(0-ден 4-ке дейін санап, астына √ және /2)
+
+Косинус: кері ретпен (4-тен 0-ге дейін)
+
+Қос бұрыш:
+sin 2x = 2 sin x cos x
+cos 2x = cos²x − sin²x
+
+Күніне 3 мысал шешіңіз. Формуланы жаттаудың ең жақсы жолы осы 💪"""
+
+
+@dp.message(Command("formulas"))
+async def formulas(message: Message):
+    await message.answer(FORMULAS)
+
+
 @dp.message(F.text)
 async def other(message: Message):
     await message.answer("Сұрақ алу үшін /quiz деп жаз 🙂")

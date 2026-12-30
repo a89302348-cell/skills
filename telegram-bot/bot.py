@@ -6,6 +6,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 TOKEN = "МҰНДА_ТОКЕНДІ_ҚОЙ"  # @BotFather берген токен
+CHANNEL = "@Ali_Khankz"  # бот есеп жіберетін канал
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
@@ -41,7 +42,31 @@ async def check(message: Message):
         await message.answer(f"❌ Қате. Дұрыс жауап: {correct}\nТағы: /quiz")
 
 
+async def post_to_channel():
+    while True:
+        a = random.randint(2, 20)
+        b = random.randint(2, 20)
+        correct = a * b
+
+        # 1 дұрыс + 3 қате жауап
+        options = {correct}
+        while len(options) < 4:
+            options.add(correct + random.randint(-10, 10))
+        options = list(options)
+        random.shuffle(options)
+
+        await bot.send_poll(
+            chat_id=CHANNEL,
+            question=f"{a} × {b} = ?",
+            options=[str(o) for o in options],
+            type="quiz",
+            correct_option_id=options.index(correct),
+        )
+        await asyncio.sleep(24 * 60 * 60)  # 24 сағат күту
+
+
 async def main():
+    asyncio.create_task(post_to_channel())
     await dp.start_polling(bot)
 
 
